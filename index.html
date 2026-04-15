@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lumina Dental | Cabinet Stomatologic Premium</title>
+    <!-- Modern Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap" rel="stylesheet">
+    <style>
+        /* ─── Variabile & Reset ─────────────────────────────────────────────── */
+        :root {
+            --primary:      #0f172a;
+            --secondary:    #3b82f6;
+            --accent:       #10b981;
+            --light:        #f8fafc;
+            --white:        #ffffff;
+            --glass-bg:     rgba(255, 255, 255, 0.7);
+            --glass-border: rgba(255, 255, 255, 0.5);
+            --text-dark:    #1e293b;
+            --text-light:   #64748b;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--light);
+            color: var(--text-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+            background-image:
+                radial-gradient(at 10% 20%, hsla(213, 100%, 85%, 0.4) 0px, transparent 50%),
+                radial-gradient(at 90% 80%, hsla(160, 100%, 85%, 0.3) 0px, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: var(--primary);
+        }
+
+        /* ─── Header & Navigatie ────────────────────────────────────────────── */
+        header {
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 100;
+            background: var(--glass-bg);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 1.2rem 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .logo span {
+            color: var(--secondary);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2.5rem;
+        }
+
+        nav a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            font-size: 1rem;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--secondary);
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after { width: 100%; }
+
+        /* ─── Meniu Hamburger (mobil) ─────────────────────────────────────── */
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 0.4rem;
+        }
+
+        .hamburger span {
+            display: block;
+            width: 25px;
+            height: 2px;
+            background: var(--primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+        .hamburger.open span:nth-child(2) { opacity: 0; }
+        .hamburger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+        /* ─── Butoane ────────────────────────────────────────────────────────── */
+        .btn {
+            padding: 0.9rem 2.2rem;
+            background: linear-gradient(135deg, var(--secondary), #2563eb);
+            color: var(--white);
+            border: none;
+            border-radius: 50px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: transform 0.3s, box-shadow 0.3s;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.4);
+            display: inline-block;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.6);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: var(--primary);
+            box-shadow: none;
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+        }
+
+        /* ─── Hero ───────────────────────────────────────────────────────────── */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 5%;
+            padding-top: 80px;
+            position: relative;
+        }
+
+        .hero-text {
+            max-width: 650px;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 4.8rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+            background: linear-gradient(80deg, var(--primary), var(--secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .hero p {
+            font-size: 1.25rem;
+            color: var(--text-light);
+            margin-bottom: 2.5rem;
+            animation: fadeInUp 1s ease-out 0.3s both;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 1.5rem;
+            animation: fadeInUp 1s ease-out 0.6s both;
+        }
+
+        .hero-blob {
+            position: absolute;
+            right: 0;
+            top: 20%;
+            width: 45vw;
+            height: 75vh;
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.15), rgba(16, 185, 129, 0.15));
+            filter: blur(80px);
+            border-radius: 50%;
+            z-index: -1;
+            animation: blobPulse 8s infinite alternate ease-in-out;
+        }
+
+        /* ─── Sectiune header comun ──────────────────────────────────────────── */
+        .section-header {
+            text-align: center;
+            margin-bottom: 5rem;
+        }
+
+        .section-header h2 {
+            font-size: 3.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-light);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+        }
+
+        /* ─── Servicii ───────────────────────────────────────────────────────── */
+        .services {
+            padding: 8rem 5%;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Glassmorphism Cards */
+        .card {
+            background: rgba(255, 255, 255, 0.6);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 3rem 2rem;
+            text-align: center;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(to right, var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-15px);
+            box-shadow: 0 20px 40px rgba(59, 130, 246, 0.1);
+        }
+
+        .card:hover::before { transform: scaleX(1); }
+
+        .card-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 2rem;
+            font-size: 2.2rem;
+            box-shadow: 0 10px 20px rgba(59, 130, 246, 0.1);
+        }
+
+        .card h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+        }
+
+        .card p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* ─── Despre Noi ─────────────────────────────────────────────────────── */
+        .about {
+            padding: 8rem 5%;
+            background: linear-gradient(135deg,
+                rgba(59, 130, 246, 0.04) 0%,
+                rgba(16, 185, 129, 0.04) 100%);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+
+        .about-text h2 {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .about-text p {
+            color: var(--text-light);
+            font-size: 1.1rem;
+            margin-bottom: 1.4rem;
+        }
+
+        .about-text .btn {
+            margin-top: 0.5rem;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .stat-card {
+            background: var(--white);
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border: 1px solid rgba(59, 130, 246, 0.08);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-number {
+            font-size: 2.6rem;
+            font-weight: 800;
+            color: var(--secondary);
+            font-family: 'Inter', sans-serif;
+            line-height: 1;
+        }
+
+        .stat-label {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            margin-top: 0.6rem;
+        }
+
+        /* ─── Formular Programare ────────────────────────────────────────────── */
+        .appointment {
+            padding: 8rem 5%;
+        }
+
+        .appointment-container {
+            max-width: 720px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 30px;
+            padding: 4rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.06);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 0.9rem 1.2rem;
+            border: 2px solid rgba(59, 130, 246, 0.2);
+            border-radius: 12px;
+            font-family: 'Inter', sans-serif;
+            font-size: 1rem;
+            color: var(--text-dark);
+            background: var(--white);
+            transition: border-color 0.3s, box-shadow 0.3s;
+            outline: none;
+            appearance: none;
+            -webkit-appearance: none;
+        }
+
+        .form-group select {
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%2364748b' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 1rem center;
+            padding-right: 2.5rem;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            border-color: var(--secondary);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group input::placeholder {
+            color: #94a3b8;
+        }
+
+        .required-note {
+            font-size: 0.85rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+        }
+
+        .required-note span {
+            color: #ef4444;
+        }
+
+        .form-submit {
+            width: 100%;
+            padding: 1.1rem;
+            font-size: 1.1rem;
+            border-radius: 16px;
+        }
+
+        .form-message {
+            padding: 1rem 1.5rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            font-weight: 600;
+            display: none;
+            font-size: 0.95rem;
+        }
+
+        .form-message.success {
+            background: rgba(16, 185, 129, 0.1);
+            color: #059669;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+            display: block;
+        }
+
+        .form-message.error {
+            background: rgba(239, 68, 68, 0.1);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            display: block;
+        }
+
+        /* ─── Footer ─────────────────────────────────────────────────────────── */
+        footer {
+            background: var(--primary);
+            color: var(--light);
+            padding: 5rem 5% 2rem;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            margin-bottom: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            padding-bottom: 3rem;
+        }
+
+        .footer-content h3 {
+            color: var(--white);
+            margin-bottom: 1.5rem;
+            font-family: 'Inter', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .footer-list {
+            list-style: none;
+            color: var(--text-light);
+            line-height: 2.4;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        /* ─── Animatii ───────────────────────────────────────────────────────── */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes blobPulse {
+            0%   { transform: scale(1) translate(0, 0);       opacity: 0.6; }
+            50%  { transform: scale(1.1) translate(-20px, 20px); opacity: 0.8; }
+            100% { transform: scale(0.95) translate(20px, -20px); opacity: 0.5; }
+        }
+
+        /* ─── Responsive ─────────────────────────────────────────────────────── */
+        @media (max-width: 1024px) {
+            .about-grid { gap: 3rem; }
+        }
+
+        @media (max-width: 768px) {
+            /* Hero */
+            .hero {
+                flex-direction: column;
+                text-align: center;
+                padding-top: 150px;
+                justify-content: flex-start;
+                gap: 3rem;
+            }
+            .hero h1 { font-size: 3rem; }
+            .hero-actions { justify-content: center; flex-direction: column; }
+
+            /* Nav mobil */
+            .hamburger { display: flex; }
+
+            nav ul {
+                display: none;
+                flex-direction: column;
+                gap: 0;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: rgba(255, 255, 255, 0.97);
+                backdrop-filter: blur(12px);
+                border-bottom: 1px solid var(--glass-border);
+                padding: 1rem 5% 1.5rem;
+                box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+            }
+
+            nav ul.open { display: flex; }
+
+            nav ul li a {
+                padding: 0.8rem 0;
+                display: block;
+                border-bottom: 1px solid rgba(0,0,0,0.05);
+            }
+
+            nav ul li:last-child a { border-bottom: none; }
+
+            header .btn { display: none; } /* Ascunde butonul din header pe mobil */
+
+            /* Despre */
+            .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .stats-grid { grid-template-columns: 1fr 1fr; }
+
+            /* Formular */
+            .form-row { grid-template-columns: 1fr; }
+            .appointment-container { padding: 2rem; }
+
+            /* General */
+            .section-header h2 { font-size: 2.4rem; }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 { font-size: 2.4rem; }
+            .stats-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ─── Header ─────────────────────────────────────────────────────────── -->
+    <header>
+        <a href="#acasa" class="logo">
+            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                 stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                 style="color: var(--secondary)">
+                <path d="M12 20c-3-2-5-5-5-8 0-4 3-7 5-7s5 3 5 7c0 3-2 6-5 8z"></path>
+                <path d="M12 5v15"></path>
+            </svg>
+            Lumina<span>Dental</span>
+        </a>
+
+        <nav>
+            <ul id="nav-menu">
+                <li><a href="#acasa">Acasă</a></li>
+                <li><a href="#servicii">Servicii</a></li>
+                <li><a href="#despre">Despre Noi</a></li>
+                <li><a href="#programare">Programare</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <button class="hamburger" id="hamburger" aria-label="Deschide meniu">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <a href="#programare" class="btn">Programează-te</a>
+    </header>
+
+    <!-- ─── Hero ───────────────────────────────────────────────────────────── -->
+    <section class="hero" id="acasa">
+        <div class="hero-text">
+            <h1>Arta Zâmbetului Perfect.</h1>
+            <p>Descoperă excelența în stomatologie alături de o echipă dedicată confortului tău.
+               Creăm zâmbete sănătoase și strălucitoare folosind tehnologie de ultimă generație
+               din inima orașului.</p>
+            <div class="hero-actions">
+                <a href="#programare" class="btn">Consultație Gratuită</a>
+                <a href="#servicii" class="btn btn-outline">Vezi Servicii</a>
+            </div>
+        </div>
+        <div class="hero-blob"></div>
+    </section>
+
+    <!-- ─── Servicii ───────────────────────────────────────────────────────── -->
+    <section class="services" id="servicii">
+        <div class="section-header">
+            <h2>Tratamente de Excelență</h2>
+            <p>Oferim o gamă completă de servicii stomatologice, axate pe proceduri minim invazive
+               și durabile în timp alături de cel mai prietenos personal.</p>
+        </div>
+        <div class="grid">
+            <div class="card">
+                <div class="card-icon">💎</div>
+                <h3>Estetică Dentară</h3>
+                <p>Fațete ceramice, albire profesională și reconturare. Recâștigă-ți încrederea
+                   cu un zâmbet radiant, impecabil proiectat digital.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🦷</div>
+                <h3>Implantologie</h3>
+                <p>Soluții permanente și durabile pentru înlocuirea dinților lipsă. Folosim
+                   implanturi premium din materiale biocompatibile.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">🛡️</div>
+                <h3>Profilaxie</h3>
+                <p>Prevenția este cheia. Detartraj cu ultrasunete, airflow și fluorizare pentru
+                   a-ți menține structura dentară curată și protejată.</p>
+            </div>
+            <div class="card">
+                <div class="card-icon">👦</div>
+                <h3>Stomato Pediatrică</h3>
+                <p>Grija pentru cei mici cu o abordare blândă, răbdătoare și un mediu prietenos,
+                   pentru o educație dentară corectă de la o vârstă fragedă.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Despre Noi ─────────────────────────────────────────────────────── -->
+    <section class="about" id="despre">
+        <div class="about-grid">
+            <div class="about-text">
+                <div class="section-header" style="text-align:left; margin-bottom:2rem;">
+                    <h2>Despre Lumina Dental</h2>
+                </div>
+                <p>Fondată în 2015, <strong>Lumina Dental</strong> s-a impus ca una dintre cele
+                   mai apreciate clinici stomatologice din București. Misiunea noastră este simplă:
+                   să oferim îngrijire dentară de excepție, personalizată, într-un mediu modern
+                   și relaxant.</p>
+                <p>Echipa noastră este formată din medici specialiști cu experiență internațională,
+                   pasionați de ceea ce fac. Investim constant în echipamente de ultimă generație —
+                   radiologie digitală 3D, laser dentar și sisteme CAD/CAM pentru lucrări
+                   protetice în o singură zi.</p>
+                <p>Credem că fiecare pacient merită cel mai bun tratament posibil, de aceea oferim
+                   consultații inițiale gratuite și planuri de tratament transparente.</p>
+                <a href="#programare" class="btn" style="margin-top:0.5rem;">
+                    Programează Consultație Gratuită
+                </a>
+            </div>
+
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">10+</div>
+                    <div class="stat-label">Ani de experiență</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">5K+</div>
+                    <div class="stat-label">Pacienți tratați</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">98%</div>
+                    <div class="stat-label">Grad de satisfacție</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">Medici specialiști</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ─── Formular Programare ────────────────────────────────────────────── -->
+    <section class="appointment" id="programare">
+        <div class="section-header">
+            <h2>Programează-te Online</h2>
+            <p>Completează formularul și te vom contacta în cel mai scurt timp pentru
+               a confirma programarea.</p>
+        </div>
+
+        <div class="appointment-container">
+            <p class="required-note">Câmpurile marcate cu <span>*</span> sunt obligatorii.</p>
+
+            <form id="appointment-form" novalidate>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="nume">Nume complet <span style="color:#ef4444">*</span></label>
+                        <input type="text" id="nume" name="nume"
+                               placeholder="Ex: Ion Popescu" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="telefon">Telefon <span style="color:#ef4444">*</span></label>
+                        <input type="tel" id="telefon" name="telefon"
+                               placeholder="Ex: 0722 123 456" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email"
+                               placeholder="adresa@email.com">
+                    </div>
+                    <div class="form-group">
+                        <label for="data">Data preferată</label>
+                        <input type="date" id="data" name="data">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="serviciu">Serviciu dorit</label>
+                    <select id="serviciu" name="serviciu">
+                        <option value="">— Alege un serviciu —</option>
+                        <option value="Consultatie gratuita">Consultație gratuită</option>
+                        <option value="Estetica dentara">Estetică Dentară (fațete, albire)</option>
+                        <option value="Implantologie">Implantologie</option>
+                        <option value="Profilaxie">Profilaxie (detartraj, airflow)</option>
+                        <option value="Stomato pediatrica">Stomato Pediatrică</option>
+                        <option value="Ortodontie">Ortodonție (aparat dentar)</option>
+                        <option value="Endodontie">Endodonție (tratament de canal)</option>
+                        <option value="Chirurgie orala">Chirurgie Orală</option>
+                        <option value="Altele">Altele</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn form-submit" id="submit-btn">
+                    Trimite Programarea
+                </button>
+
+                <div class="form-message" id="form-message"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- ─── Footer / Contact ───────────────────────────────────────────────── -->
+    <footer id="contact">
+        <div class="footer-content">
+            <div>
+                <h3>Lumina Dental</h3>
+                <p style="color: var(--text-light); margin-top: 1rem; line-height: 1.8;">
+                    Zâmbetul tău merită excelența. Vizitează-ne la clinică pentru o experiență
+                    nedureroasă și relaxantă.
+                </p>
+            </div>
+            <div>
+                <h3>Informații Contact</h3>
+                <ul class="footer-list">
+                    <li>📍 Blvd. Primăverii Nr. 25, București</li>
+                    <li>📞 <a href="tel:+40722123456" style="color:inherit;text-decoration:none;">0722 123 456</a></li>
+                    <li>✉️ <a href="mailto:programari@luminadental.ro" style="color:inherit;text-decoration:none;">programari@luminadental.ro</a></li>
+                </ul>
+            </div>
+            <div>
+                <h3>Program</h3>
+                <ul class="footer-list">
+                    <li>Luni – Vineri: 09:00 – 20:00</li>
+                    <li>Sâmbătă: 10:00 – 15:00</li>
+                    <li>Duminică: Închis</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            &copy; 2026 Lumina Dental Clinic. Toate drepturile rezervate.
+        </div>
+    </footer>
+
+    <!-- ─── JavaScript ─────────────────────────────────────────────────────── -->
+    <script>
+        // ── Meniu hamburger (mobil) ──────────────────────────────────────────
+        const hamburger = document.getElementById('hamburger');
+        const navMenu   = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('open');
+            navMenu.classList.toggle('open');
+        });
+
+        // Inchide meniul cand se da click pe un link
+        navMenu.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('open');
+                navMenu.classList.remove('open');
+            });
+        });
+
+        // ── Data minima = azi pentru inputul de data ─────────────────────────
+        const dateInput = document.getElementById('data');
+        const today = new Date().toISOString().split('T')[0];
+        dateInput.setAttribute('min', today);
+
+        // ── Formular programare ──────────────────────────────────────────────
+        document.getElementById('appointment-form').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const form    = e.target;
+            const msg     = document.getElementById('form-message');
+            const btn     = document.getElementById('submit-btn');
+
+            // Validare campuri obligatorii
+            const nume    = form.querySelector('[name="nume"]').value.trim();
+            const telefon = form.querySelector('[name="telefon"]').value.trim();
+
+            if (!nume || !telefon) {
+                msg.textContent = 'Câmpurile Nume și Telefon sunt obligatorii.';
+                msg.className   = 'form-message error';
+                return;
+            }
+
+            // Dezactivare buton in timpul trimiterii
+            btn.disabled    = true;
+            btn.textContent = 'Se trimite...';
+            msg.className   = 'form-message';
+            msg.textContent = '';
+
+            // Construire parametri form
+            const params = new URLSearchParams();
+            new FormData(form).forEach((val, key) => params.append(key, val));
+
+            try {
+                const res  = await fetch('/api/programare', {
+                    method:  'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body:    params.toString()
+                });
+                const json = await res.json();
+                msg.textContent = json.message;
+                msg.className   = 'form-message ' + (json.success ? 'success' : 'error');
+                if (json.success) {
+                    form.reset();
+                    dateInput.setAttribute('min', today);
+                }
+            } catch {
+                // Server Java indisponibil – afiseaza informatii de contact
+                msg.innerHTML = '📞 Serverul de programări nu este disponibil în acest moment.<br>'
+                              + 'Vă rugăm să ne contactați direct la '
+                              + '<strong>0722 123 456</strong> sau pe email la '
+                              + '<strong>programari@luminadental.ro</strong>.';
+                msg.className = 'form-message error';
+            } finally {
+                btn.disabled    = false;
+                btn.textContent = 'Trimite Programarea';
+            }
+        });
+    </script>
+
+</body>
+</html>

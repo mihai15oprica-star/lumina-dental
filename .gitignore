@@ -1,0 +1,17 @@
+# Fisiere compilate Java
+*.class
+
+# Log-uri server
+server.log
+
+# Date pacienți (nu se commit în repo public)
+appointments.csv
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+*.iml
+.vscode/
